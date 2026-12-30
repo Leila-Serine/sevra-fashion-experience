@@ -869,6 +869,9 @@ main:not(:has(.hero)) {
   .archive a:nth-child(even) {
     margin-top: 0;
   }
+  .filters input {
+    flex-basis: 100%;
+  }
   .filters {
     gap: 8px;
   }
