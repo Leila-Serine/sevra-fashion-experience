@@ -13,13 +13,20 @@ export function render(host: HTMLElement, mode: number) {
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 12);
   camera.position.z = 5;
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
-  const image = host.querySelector("img")!,
-    map = new T.Texture(image);
+  // Allocate mip levels from the decoded file, independent of CSS sizing.
+  const source = host.querySelector("img")!;
+  const image = new Image();
+  const map = new T.Texture(image);
+  const selectTexture = () => {
+    const url = source.currentSrc || source.src;
+    if (image.src !== url) image.src = url;
+  };
   const ready = () => {
     map.needsUpdate = true;
   };
-  if (image.complete) ready();
   image.addEventListener("load", ready);
+  source.addEventListener("load", selectTexture);
+  if (source.complete) selectTexture();
   const u = {
     plate: { value: map },
     time: { value: 0 },
@@ -134,7 +141,7 @@ void main(){
     last = 0;
   function draw(now: number) {
     frame = requestAnimationFrame(draw);
-    if (now - last < (small ? 40 : 25) || !image.naturalWidth) return;
+    if (now - last < (small ? 40 : 25) || !image.complete || !image.naturalWidth || !map.version) return;
     u.time.value += Math.min(now - last, 90) * 0.00055;
     last = now;
     u.mouse.value.lerp(pointer, 0.055);
@@ -146,6 +153,7 @@ void main(){
   return () => {
     cancelAnimationFrame(frame);
     resize.disconnect();
+    source.removeEventListener("load", selectTexture);
     image.removeEventListener("load", ready);
     window.removeEventListener("pointermove", move);
     canvas.remove();

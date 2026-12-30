@@ -18,8 +18,8 @@ test("walk, skip, enter and pair runway views", async ({ page }) => {
   await expect(page.locator('img[src="/silhouette-0.webp"]')).toBeVisible();
   await expect(page.getByText("The bias cut")).toBeVisible();
   await page.goto("/#gallery");
-  await g.getByText("Skip gallery").click();
-  await expect(page.locator("#fittings")).toBeInViewport();
+  await page.getByRole("link", { name: "Skip gallery" }).click();
+  await expect(page.locator("#fittings:visible")).toBeInViewport();
 });
 test("reduced motion gallery exposes direct links", async ({ page }) => {
   await page.goto("/collections");
@@ -34,12 +34,15 @@ test("reduced motion gallery exposes direct links", async ({ page }) => {
 test("tap the foreground accessory on a phone", async ({ browser }) => {
   const page = await browser.newPage({
     hasTouch: true,
-    viewport: {width: 390, height: 844},
+    viewport: { width: 390, height: 844 },
     reducedMotion: "no-preference",
   });
   try {
     await page.goto("/#gallery");
-    await page.locator("#gallery").getByRole("link", {name:"Orbit cuff"}).tap();
+    await page
+      .locator("#gallery")
+      .getByRole("link", { name: "Orbit cuff" })
+      .tap();
     await expect(page).toHaveURL(/product\/orbit-cuff/);
   } finally {
     await page.close();
