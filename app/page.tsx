@@ -1,3 +1,4 @@
+import Gallery from "@/features/gallery";
 import Link from "next/link";
 import { Hero, Manifesto, Study, Archive } from "@/features/editorial";
 import { Look } from "@/features/look";
@@ -39,7 +40,10 @@ export default function Home() {
         </div>
       </section>
       <Study />
-      <Look preview />
+      <Gallery />
+      <div id="fittings">
+        <Look preview />
+      </div>
       <section className="block">
         <h2>Selected pieces</h2>
         <Grid items={[0, 5, 2, 7].map((i) => products[i])} />

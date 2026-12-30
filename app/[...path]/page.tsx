@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Archive, Study } from "@/features/editorial";
-import { Look } from "@/features/look";
+import { Runway, Plate } from "@/features/runway";
 import { Bag, Catalog, Grid, ProductPage } from "@/features/shop";
 import {
   collections,
@@ -42,7 +42,7 @@ export default async function Page({ params }: Props) {
       return (
         <>
           <h1 className="sr">Lookbook</h1>
-          <Look start={i} />
+          <Runway start={i} />
         </>
       );
     case "about":
@@ -92,6 +92,11 @@ export default async function Page({ params }: Props) {
     return (
       <section className="page">
         <h1>{journal ? "Journal" : "Collections"}</h1>
+        {!journal && (
+          <Link className="cta" href="/#gallery">
+            Enter spatial gallery ↗
+          </Link>
+        )}
         <Archive journal={journal} />
       </section>
     );
@@ -118,9 +123,7 @@ export default async function Page({ params }: Props) {
       </div>
       {journal ? (
         <article className="narrow">
-          <h2>{c.title}</h2>
-          <p>{c.end}</p>
-          <img src={photo(i)} alt={products[i].description} />
+          <Plate i={i} />
           <Link href="/journal">All stories ↗</Link>
         </article>
       ) : (

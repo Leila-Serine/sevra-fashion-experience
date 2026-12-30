@@ -31,3 +31,8 @@ Set the project root to sevra-fashion-experience on a Next.js host. Set SITE_URL
 
 ## Credits
 WELSE creative direction and development concept. Adapted interactions from the supplied Obverse Fashion Lookbook ZIP. Original generated campaign assets and supporting studies are described in [Art direction](docs/ART_DIRECTION.md). Cormorant Garamond and Manrope copyright their respective project authors, SIL OFL 1.1 in licenses. See [audit and migration plan](IMPLEMENTATION_PLAN.md). No new license is granted to external work.
+
+## Spatial gallery
+[Gallery preview](docs/gallery.jpg) · [Expanded lookbook](docs/runway.jpg) · [Preservation report](docs/PRESERVATION.md)
+
+Use the Collections entrance or scroll past the Material Study. Open a portrait to inspect a look or an accessory to view its details.
