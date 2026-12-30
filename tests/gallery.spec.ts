@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("walk, skip, enter and pair runway views", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#gallery");
-  const g = page.locator("#gallery");
+  const g = page.locator("#gallery:visible");
   await expect(g.locator("[data-room]")).toBeVisible();
   await expect(g.getByRole("link", { name: "Orbit cuff" })).toHaveAttribute(
     "href",

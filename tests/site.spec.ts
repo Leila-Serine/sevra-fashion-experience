@@ -68,7 +68,7 @@ test("no webgl", async ({ page: p }) => {
     }),
   );
   await p.goto("/");
-  await expect(p.locator(".hero img")).toBeVisible();
+  await expect(p.locator(".hero img:visible")).toBeVisible();
   await p.getByText("Discover collection").click();
   await expect(p.getByText("Enter lookbook", { exact: false })).toBeVisible();
 });

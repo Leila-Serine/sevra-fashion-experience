@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, Heart, ShoppingBag, Menu, X, ArrowUp } from "lucide-react";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import { Context, useSession, useBag } from "./store";
 import { Details } from "./shop";
 import { products, photo } from "./data";
@@ -17,10 +17,15 @@ function Drawer() {
   const { panel, open, money } = useBag(),
     dialog = useRef<HTMLDialogElement>(null),
     [q, query] = useState("");
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const trigger = document.activeElement;
     const el = dialog.current!;
     el.showModal();
-    return () => el.close();
+    return () => {
+      el.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected)
+        trigger.focus({ preventScroll: true });
+    };
   }, []);
   const matches = products.filter((p) =>
     [p.name, p.material, p.color, p.category]

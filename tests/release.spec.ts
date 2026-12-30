@@ -37,3 +37,11 @@ test("responsive textures upload without WebGL errors", async ({ page }) => {
   }
   expect(warnings).toEqual([]);
 });
+test("Escape returns focus to the search control",async({page})=>{
+ await page.goto("/shop")
+ const trigger=page.getByRole("button",{name:"Search",exact:true})
+ await trigger.click()
+ await expect(page.getByRole("dialog")).toBeVisible()
+ await page.keyboard.press("Escape")
+ await expect(trigger).toBeFocused()
+})

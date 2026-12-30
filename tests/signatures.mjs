@@ -17,7 +17,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height } });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("http://127.0.0.1:" + port);
+    await page.goto(process.env.TEST_ORIGIN || "http://127.0.0.1:" + port);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1150);
     async function capture(selector, name) {
@@ -112,3 +112,4 @@ try {
 } finally {
   await browser.close();
 }
+
