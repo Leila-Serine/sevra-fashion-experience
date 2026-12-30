@@ -24,3 +24,7 @@ At heights up to 500px or when reduced motion is requested the gallery becomes l
 ![Gallery movement](media/gallery.webp)
 
 [Still version](media/gallery.jpg)
+
+## Filter motion
+
+The panel moves five pixels and scales from 98% over 220 ms while opacity resolves in 200 ms. The chevron turns with the panel. With reduced motion, the list and indicator change immediately.

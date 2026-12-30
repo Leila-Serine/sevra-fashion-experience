@@ -76,7 +76,11 @@ Compare the full silhouette with a closer crop. Drag, swipe or use the arrow key
 
 Find a piece by size, colour, material or name. Open a quick view, save a favourite or choose a variant. React context keeps the bag consistent across pages. Browser storage restores selections and currency. The demonstration ends without customer details or payment.
 
+The shop opens in Algerian dinars. A bronze cuff costs **4 500 DA**, a folded clutch **12 500 DA** and the full-length trench **24 000 DA**. Each price reflects the construction of the piece within a fictional contemporary collection. The [catalog and conversion rules](docs/ARCHITECTURE.md#pricing) keep totals consistent across four currencies.
+
 ![Fashion commerce in the running website](docs/media/shop.jpg)
+
+[Explore the glass filters](docs/DESIGN-SYSTEM.md#selection-controls) · [Release checklist](docs/PROGRESS.md)
 
 ### Champagne liquid glass
 

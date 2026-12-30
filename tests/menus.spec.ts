@@ -86,3 +86,23 @@ test("converted totals use displayed unit prices", async ({ page: p }) => {
     await expect(p.locator("h3")).toContainText(total);
   }
 });
+
+test("currency follows a saved gown from the collection to the lookbook", async ({
+  page: p,
+}) => {
+  await p.goto("/collections/fluid-form");
+  const card = p.locator(".grid article").filter({ hasText: "Bias gown" });
+  await expect(card).toContainText("18 500 DA");
+  await p.getByRole("combobox", { name: "Display currency" }).click();
+  await p.getByRole("option", { name: "EUR" }).click();
+  await expect(card).toContainText("€123.33");
+  await p.getByLabel("Save Bias gown").click();
+  await p.goto("/wishlist");
+  await expect(card).toContainText("€123.33");
+  await p.getByLabel("Quick view Bias gown").click();
+  await expect(p.getByRole("dialog")).toContainText("€123.33");
+  await p.keyboard.press("Escape");
+  await p.goto("/lookbook/fluid-form");
+  await p.getByRole("button", { name: "View Bias gown" }).click();
+  await expect(p.getByRole("dialog")).toContainText("€123.33");
+});

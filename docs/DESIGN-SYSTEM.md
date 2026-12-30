@@ -30,3 +30,11 @@ Dark filled calls to action use ivory type. Circular icons separate quick view f
 
 ![Catalog with quick view and save controls](media/shop.jpg)
 ![Product selection](media/product.jpg)
+
+## Selection controls
+
+![Category menu over the shop](media/filters.jpg)
+
+[GlassSelect](../features/GlassSelect.tsx) pairs a champagne filter with an espresso footer variant. A thin reflected edge separates the list from the photography. A check marks the saved choice while a tinted row follows the keyboard. Enter or Space opens the list. Arrows, Home and End move focus within it. Enter accepts, Escape cancels and Tab continues through the page. A tap outside dismisses the panel. Colour and size buttons on product pages keep the available variants in sight.
+
+<img width="300" alt="Currency menu opening above the footer on a phone" src="media/mobile-currency.jpg">

@@ -41,3 +41,7 @@ A tablet capture revealed an empty black texture despite a live canvas. The brow
 The finished site connects a runway portrait, material detail, story and simulated bag across 29 paths. A printed price or alternate finish is conceptual. No orders are placed. We learned to test the populated frame alongside canvas creation, and to keep a direct path to the garment wherever motion slows an inspection.
 
 [Design system](DESIGN-SYSTEM.md) · [Implementation notes](3D-EXPERIENCES.md) · [Reusable WELSE package](portfolio/README.md)
+
+## Designing for Algeria
+
+We set the price ladder around accessible contemporary pieces. The gathered organza blouse sits below the structured double-wool jacket. The long leather trench anchors the upper end. Starting in dinars lets an Algerian visitor compare those pieces immediately, while the footer keeps three international currencies within reach.

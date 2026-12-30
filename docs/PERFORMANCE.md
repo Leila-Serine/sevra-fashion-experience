@@ -8,8 +8,9 @@ The audit script opens Chrome at 1440 × 900 with SwiftShader available, waits f
 | --- | ---: | ---: |
 | Before reserving the loading viewport | 2672 ms | 0.15 |
 | After reserving the loading viewport | 3120 ms | 0 |
+| DZD and filter release | 1588 ms | 0.000375 |
 
-The footer briefly entered the viewport while the loading boundary resolved. Reserving a full small viewport removed the shift in the follow-up sample. The observed paint time still exceeded 2.5 seconds. Other runs varied with network and concurrent browser work, so this comparison cannot attribute paint speed to the fix. Profile the initial image, fonts and network waterfall on real phones before drawing a performance conclusion.
+The footer briefly entered the viewport while the loading boundary resolved. Reserving a full small viewport removed the shift in the follow-up sample. The first follow-up paint time still exceeded 2.5 seconds. Other runs varied with network and concurrent browser work, so this comparison cannot attribute paint speed to the fix. Profile the initial image, fonts and network waterfall on real phones before drawing a performance conclusion.
 
 ## Delivery choices
 

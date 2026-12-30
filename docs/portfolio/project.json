@@ -20,7 +20,8 @@
     "Spatial gallery",
     "Touch lookbook",
     "Optical lens",
-    "Four-currency demo shop"
+    "Champagne glass filters",
+    "DZD-first four-currency demo shop"
   ],
   "live": "https://sevra-fashion-experience.vercel.app",
   "repository": "https://github.com/Leila-Serine/sevra-fashion-experience",
@@ -37,12 +38,14 @@
     "../media/contact.jpg",
     "../media/glass.jpg",
     "../media/magnification.jpg",
+    "../media/filters.jpg",
     "../media/depth.jpg",
     "../media/editorial.jpg"
   ],
   "mobile": [
     "../media/mobile.jpg",
     "../media/mobile-shop.jpg",
+    "../media/mobile-currency.jpg",
     "../media/mobile-lookbook.jpg",
     "../media/mobile-gallery.jpg",
     "../media/tablet.jpg"

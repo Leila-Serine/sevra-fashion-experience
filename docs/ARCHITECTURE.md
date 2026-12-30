@@ -37,8 +37,21 @@ flowchart TD
 1. The registry derives stable slugs and maps the first four IDs to garments. The item four positions later is its paired accessory. Preserve that ordering or migrate both look references and stored IDs.
 2. The page checks the incoming path against the same list used for static generation and sitemap output. Unknown paths return the custom 404.
 3. A hotspot requests a product panel. The layout keeps one session provider mounted across navigation. A native dialog handles modal focus. Size, colour and ID form a bag line. Repeating a choice increments quantity.
-4. Only validated preferences, line items and saved IDs persist under sevra-v1. The initial render is EUR. A post-hydration read precedes writes. Denied storage leaves the in-memory session available.
-5. The shared Intl.NumberFormat formatter uses en-GB and whole units. EUR, USD, GBP and DZD use fixed multipliers 1, 1.1, 0.86 and 150 respectively. These figures are illustrative. Checkout clears the simulated bag.
+4. Only validated preferences, line items and saved IDs persist under sevra-v1. The initial render is DZD. A post-hydration read precedes writes. Denied storage leaves the in-memory session available.
+5. The footer and catalog use GlassSelect. A portal to the document body keeps listboxes outside transformed and clipping ancestors. Checkout clears the simulated bag.
+
+## Pricing
+
+[Catalog](../features/data.ts) prices are whole Algerian dinars. The [pricing module](../features/pricing.ts) associates DZD with Algeria and the Algerian Dinar. The demonstration assumes one euro corresponds to 150 DZD, 1.10 USD or 0.86 GBP. These configurable figures are fictional. No market feed is used.
+
+The formatter groups dinars with spaces and adds DA. For other currencies it converts one piece to integer cents or pence before multiplying by quantity. Two gowns at €123.33 therefore total €246.66. Saved bags store IDs and quantities so each render uses current catalog prices.
+
+| Piece | DZD | Piece | DZD |
+| --- | ---: | --- | ---: |
+| Bias gown | 18 500 | Orbit cuff | 4 500 |
+| Contour jacket | 15 900 | Fold clutch | 12 500 |
+| Plume blouse | 7 900 | Ripple sash | 3 500 |
+| Column trench | 24 000 | Arc hoops | 2 900 |
 
 ## Boundaries
 

@@ -72,43 +72,44 @@ async function clip(name, count, step, delay = 125) {
   console.log(out, pages);
 }
 const gallery = (progress) =>
-  p
-    .locator("#gallery")
-    .evaluate(
-      (el, v) =>
-        scrollTo({
-          top:
-            scrollY +
-            el.getBoundingClientRect().top +
-            (el.offsetHeight - el.firstElementChild.clientHeight) * v,
-          behavior: "instant",
-        }),
-      progress,
-    );
+  p.locator("#gallery").evaluate(
+    (el, v) =>
+      scrollTo({
+        top:
+          scrollY +
+          el.getBoundingClientRect().top +
+          (el.offsetHeight - el.firstElementChild.clientHeight) * v,
+        behavior: "instant",
+      }),
+    progress,
+  );
 try {
+  const commerce = process.argv.includes("--commerce");
   if (!process.argv.includes("--motion")) {
-    await view(1920, 1080);
-    await go();
-    await p.locator(".hero canvas").waitFor();
-    await still("hero");
-    await view(1280, 640);
-    await wait(600);
-    await still("social");
-    await view(1600, 880);
-    await center(".study");
-    await p.locator(".study canvas").waitFor();
-    await still("study");
-    await p.getByRole("button", { name: "Glass", exact: true }).click();
-    await wait(700);
-    await still("glass");
-    await gallery(0);
-    await wait(1200);
-    await still("gallery");
-    await gallery(0.18);
-    await wait(1100);
-    await still("depth");
-    await center(".feature");
-    await still("editorial");
+    if (!commerce) {
+      await view(1920, 1080);
+      await go();
+      await p.locator(".hero canvas").waitFor();
+      await still("hero");
+      await view(1280, 640);
+      await wait(600);
+      await still("social");
+      await view(1600, 880);
+      await center(".study");
+      await p.locator(".study canvas").waitFor();
+      await still("study");
+      await p.getByRole("button", { name: "Glass", exact: true }).click();
+      await wait(700);
+      await still("glass");
+      await gallery(0);
+      await wait(1200);
+      await still("gallery");
+      await gallery(0.18);
+      await wait(1100);
+      await still("depth");
+      await center(".feature");
+      await still("editorial");
+    }
     await view(1600, 1024);
     for (const [name, path] of Object.entries({
       collections: "collections",
@@ -118,72 +119,86 @@ try {
       contact: "contact",
       product: "product/bias-gown",
     })) {
+      if (commerce && !["shop", "product"].includes(name)) continue;
       await go(path);
       await still(name);
+      if (name === "shop") {
+        await p.getByRole("combobox", { name: "Category" }).click();
+        await wait(400);
+        await still("filters");
+      }
     }
     await p.locator(".zoom").hover({ position: { x: 290, y: 324 } });
     await wait(1200);
     await still("magnification");
-    await view(900, 1180);
-    await go();
-    await still("tablet");
+    if (!commerce) {
+      await view(900, 1180);
+      await go();
+      await still("tablet");
+      await view(430, 932);
+      await go();
+      await still("mobile");
+      await gallery(0);
+      await wait(1200);
+      await still("mobile-gallery");
+      await go("lookbook/matter-in-motion");
+      await still("mobile-lookbook");
+    }
     await view(430, 932);
-    await go();
-    await still("mobile");
-    await gallery(0);
-    await wait(1200);
-    await still("mobile-gallery");
-    await go("lookbook/matter-in-motion");
-    await still("mobile-lookbook");
     await go("shop");
     await still("mobile-shop");
+    await p.getByRole("combobox", { name: "Display currency" }).click();
+    await wait(500);
+    await still("mobile-currency");
   }
   if (!process.argv.includes("--stills")) {
     await view(1104, 648);
-    await go();
-    await p.locator(".hero canvas").waitFor();
-    await clip("hero", 26, (i, t) =>
-      p.mouse.move(
-        560 + 430 * Math.sin(t * 6.28),
-        310 + 200 * Math.cos(t * 6.28),
-      ),
-    );
-    await clip("scroll", 32, (i, t) =>
-      p.evaluate(
-        (v) =>
-          scrollTo({
-            top: document.querySelector(".feature").offsetTop * v,
-            behavior: "instant",
-          }),
-        t,
-      ),
-    );
-    await center(".study");
-    await clip(
-      "study",
-      30,
-      async (i) => {
-        if (i % 5 === 0) {
-          await p
-            .locator(".study button")
-            .nth(i / 5)
-            .click();
-          await p.locator(".study canvas").waitFor();
-        }
-      },
-      190,
-    );
-    await p.getByRole("button", { name: "Glass", exact: true }).click();
-    await wait(350);
-    await clip("glass", 28, (i, t) =>
-      p.mouse.move(
-        310 + 265 * Math.sin(t * 6.28),
-        315 + 220 * Math.cos(t * 6.28),
-      ),
-    );
-    await gallery(0);
-    await wait(600);
-    await clip("gallery", 36, (i, t) => gallery(Math.min(1, t * 1.09)));
+    if (!commerce) {
+      await go();
+      await p.locator(".hero canvas").waitFor();
+      await clip("hero", 26, (i, t) =>
+        p.mouse.move(
+          560 + 430 * Math.sin(t * 6.28),
+          310 + 200 * Math.cos(t * 6.28),
+        ),
+      );
+      await clip("scroll", 32, (i, t) =>
+        p.evaluate(
+          (v) =>
+            scrollTo({
+              top: document.querySelector(".feature").offsetTop * v,
+              behavior: "instant",
+            }),
+          t,
+        ),
+      );
+      await center(".study");
+      await clip(
+        "study",
+        30,
+        async (i) => {
+          if (i % 5 === 0) {
+            await p
+              .locator(".study button")
+              .nth(i / 5)
+              .click();
+            await p.locator(".study canvas").waitFor();
+          }
+        },
+        190,
+      );
+      await p.getByRole("button", { name: "Glass", exact: true }).click();
+      await wait(350);
+      await clip("glass", 28, (i, t) =>
+        p.mouse.move(
+          310 + 265 * Math.sin(t * 6.28),
+          315 + 220 * Math.cos(t * 6.28),
+        ),
+      );
+      await gallery(0);
+      await wait(600);
+      await clip("gallery", 36, (i, t) => gallery(Math.min(1, t * 1.09)));
+    }
     await go("product/bias-gown");
     const r = await p.locator(".zoom").boundingBox();
     await clip("magnification", 26, (i, t) =>
