@@ -158,6 +158,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <option>EUR</option>
             <option>USD</option>
             <option>GBP</option>
+            <option>DZD</option>
           </select>
           <a href="#main" aria-label="Back to top">
             <ArrowUp />

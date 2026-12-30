@@ -1,6 +1,7 @@
+import { origin } from "@/features/origin";
 export default function robots() {
   return {
     rules: { userAgent: "*", disallow: ["/checkout", "/cart", "/wishlist"] },
-    sitemap: (process.env.SITE_URL || "http://localhost:3000") + "/sitemap.xml",
+    sitemap: origin + "/sitemap.xml",
   };
 }

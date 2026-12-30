@@ -4,7 +4,7 @@ import { products, Product } from "./data";
 type Line = { id: number; size: string; color: string; qty: number };
 type State = { lines: Line[]; saved: number[]; currency: string };
 export type Panel = "Menu" | "Search" | Product | null;
-const rates: Record<string, number> = { EUR: 1, USD: 1.1, GBP: 0.86 };
+const rates: Record<string, number> = { EUR: 1, USD: 1.1, GBP: 0.86, DZD: 150 };
 const initial: State = { lines: [], saved: [], currency: "EUR" };
 export function useSession() {
   const [data, set] = useState(initial),

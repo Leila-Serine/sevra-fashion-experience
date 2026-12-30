@@ -579,6 +579,14 @@ summary {
 .zoom img {
   transform-origin: var(--point, center);
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .zoom.frame:not(.detailCrop):hover img {
+    transform: scale(1.75);
+  }
+  .zoom.frame[aria-pressed="true"]:hover img {
+    transform: scale(2.1);
+  }
+}
 .zoom[aria-pressed="true"] img {
   transform: scale(2.1);
 }

@@ -1,6 +1,6 @@
 import "./style.css";
 import { Shell } from "@/features/shell";
-const origin = process.env.SITE_URL || "http://localhost:3000";
+import { origin } from "@/features/origin";
 export const metadata = {
   metadataBase: new URL(origin),
   title: { default: "SÉVRA — The Art of Form", template: "%s | SÉVRA" },
