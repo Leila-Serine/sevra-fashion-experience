@@ -1,2 +1,3 @@
 # Contributing
-Use a feature branch and conventional commit prefixes such as feat, fix, docs, test and perf. Work inside sevra-fashion-experience. Run npm ci, npm run lint, npm run typecheck, npm run build and npm test. Include portrait and desktop views for visual changes, inspect reduced motion and keyboard operation, and document asset provenance. Keep the demo free of customer data.
+
+Branch from main. Use conventional commit subjects and keep unrelated projects out of this repository. Run npm ci, npm run lint, npm run typecheck, npm run build and npm test. Include desktop and mobile evidence for visual changes. Exercise reduced motion, keyboard navigation and the original material modes. Document asset sources. Do not commit credentials or customer data. See [deployment](docs/DEPLOYMENT.md).

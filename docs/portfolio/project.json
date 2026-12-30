@@ -1,0 +1,58 @@
+{
+  "name": "SÉVRA — The Art of Form",
+  "studio": "WELSE",
+  "category": "Fashion · Digital identity · Interactive commerce",
+  "description": "A digital atelier for a fictional fashion house, from the first silk fold to the finished look.",
+  "extended": "SÉVRA is a fictional fashion house by WELSE. Four collections trace a line from an experiment with cloth to a finished silhouette. Visitors can inspect the cut, read the studio notes and assemble a look in a simulated shop. A six-material sculpture, a gallery of glass easels and paired portraits invite visitors to compare texture, movement and construction.",
+  "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "CSS Modules",
+    "Three.js",
+    "GLSL",
+    "Playwright",
+    "Vercel"
+  ],
+  "features": [
+    "Cinematic silk and glass",
+    "Six interactive materials",
+    "Spatial gallery",
+    "Touch lookbook",
+    "Optical lens",
+    "Four-currency demo shop"
+  ],
+  "live": "https://sevra-fashion-experience.vercel.app",
+  "repository": "https://github.com/Leila-Serine/sevra-fashion-experience",
+  "cover": "../media/hero.jpg",
+  "social": "../media/social.jpg",
+  "desktop": [
+    "../media/study.jpg",
+    "../media/gallery.jpg",
+    "../media/collections.jpg",
+    "../media/lookbook.jpg",
+    "../media/shop.jpg",
+    "../media/product.jpg",
+    "../media/journal.jpg",
+    "../media/contact.jpg",
+    "../media/glass.jpg",
+    "../media/magnification.jpg",
+    "../media/depth.jpg",
+    "../media/editorial.jpg"
+  ],
+  "mobile": [
+    "../media/mobile.jpg",
+    "../media/mobile-shop.jpg",
+    "../media/mobile-lookbook.jpg",
+    "../media/mobile-gallery.jpg",
+    "../media/tablet.jpg"
+  ],
+  "animations": [
+    "../media/hero.webp",
+    "../media/study.webp",
+    "../media/gallery.webp",
+    "../media/glass.webp",
+    "../media/magnification.webp",
+    "../media/scroll.webp"
+  ]
+}

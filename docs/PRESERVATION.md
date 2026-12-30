@@ -1,6 +1,6 @@
 # Signature preservation and spatial gallery
 
-Local checkpoint **sevra-signature-baseline** points to f418eac, before this expansion. The unrelated public/demos files were untracked and remain outside both versions.
+This record describes the gallery expansion before release. The standalone history reproduces the two original SÉVRA trees as edccccb and 6a1d171, with GitHub no-reply attribution. The release subsequently corrected texture sizing, dialog focus, pricing, product hover and loading height.
 
 ## Protected dependency graph
 - app/page.tsx retains Hero, Manifesto, feature and Study in their original order. The original Study also appears on About. app/layout.tsx loads app/style.css and features/shell.tsx. These own the original navigation, glass, fonts, responsive design, easing, plate masks, pause button and reduced motion.
@@ -17,9 +17,11 @@ The four new 506 × 762 WebP portraits were generated from the campaign contact 
 ## Reproducing the comparison
 From this package, run node tests/signatures.mjs before PORT against the checkpoint server, then node tests/signatures.mjs after PORT against the expanded build. The script stores captures under .signature-check. It compares the visible portion of each section at 1366 × 768 and 390 × 844. It hides only the moving canvas for a separate still comparison and allows one 8-bit level in fewer than 0.01% of channels for compositing rounding. Live comparisons check changing frames, canvas lifecycle, all four slides and six materials. Free-running frames are not synchronized.
 
-Run node tests/gallery-capture.mjs against the local production server on port 3223 for the gallery entrance, intermediate and last rows and the lookbook on two viewports.
+Run node tests/media.mjs against a production server on port 3234, or supply TEST_ORIGIN. The script captures release stills and motion previews.
 
 ## Final checks
 The production build, lint, type check and 11 Playwright tests passed locally. This includes navigation through the gallery, a touch-emulated accessory tap, reduced-motion links and portrait synchronisation. The final comparison returned zero changed channels in the four visible still regions. Live canvases changed between frames and all controls passed on both widths. An intermediate run had eight one-level channel differences in the mobile opening. No signature code changed in response. Physical-device testing and frame-accurate motion comparison remain outside this check.
 
-[Gallery](gallery.jpg) · [Phone](gallery-phone.jpg) · [Runway](runway.jpg)
+[Gallery](media/gallery.jpg) · [Phone](media/mobile-gallery.jpg) · [Runway](media/lookbook.jpg)
+
+
