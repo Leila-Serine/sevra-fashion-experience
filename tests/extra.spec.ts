@@ -38,10 +38,11 @@ test("material changes and motion lifecycle", async ({ page: p }) => {
   await expect(p.locator(".hero canvas")).toBeAttached({ timeout: 12000 });
   await p.getByLabel("Pause motion").click();
   await expect(p.locator("canvas")).toHaveCount(0);
-  await p.locator(".study").scrollIntoViewIfNeeded();
+  await p.locator(".study:visible").scrollIntoViewIfNeeded();
   await p.getByRole("button", { name: "Bronze", exact: true }).click();
-  await expect(p.locator(".study h2")).toHaveText("Bronze");
+  await expect(p.locator(".study:visible h2")).toHaveText("Bronze");
   await expect(p.locator(".study canvas")).toBeAttached({ timeout: 12000 });
   await p.emulateMedia({ reducedMotion: "reduce" });
   await expect(p.locator("canvas")).toHaveCount(0);
 });
+

@@ -34,7 +34,7 @@ test("navigation, season and search", async ({ page: p }) => {
   await expect(p.locator(".archive a")).toHaveCount(2);
   await p.getByLabel("Search", { exact: true }).click();
   await p.getByPlaceholder("Search pieces and materials").fill("hoops");
-  await p.getByText("Arc hoops").click();
+  await p.getByRole("dialog").getByText("Arc hoops").click();
   await p.getByLabel("Zoom image").click();
   await expect(p.getByLabel("Zoom image")).toHaveAttribute(
     "aria-pressed",
@@ -69,6 +69,7 @@ test("no webgl", async ({ page: p }) => {
   );
   await p.goto("/");
   await expect(p.locator(".hero img:visible")).toBeVisible();
-  await p.getByText("Discover collection").click();
-  await expect(p.getByText("Enter lookbook", { exact: false })).toBeVisible();
+  await p.getByRole("link",{name:"Discover collection"}).click();
+  await expect(p.getByRole("link",{name:/Enter lookbook/})).toBeVisible();
 });
+

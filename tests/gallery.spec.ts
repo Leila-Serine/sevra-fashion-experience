@@ -14,9 +14,9 @@ test("walk, skip, enter and pair runway views", async ({ page }) => {
   await expect(g.locator("h2")).toContainText("The Silent Edit");
   await g.getByText("Open lookbook").click();
   await expect(page).toHaveURL(/lookbook\/silent-edit/);
-  await page.getByLabel("Next look").click();
-  await expect(page.locator('img[src="/silhouette-0.webp"]')).toBeVisible();
-  await expect(page.getByText("The bias cut")).toBeVisible();
+  await page.getByRole("button",{name:"Next look"}).click();
+  await expect(page.locator('img[src="/silhouette-0.webp"]:visible')).toBeVisible();
+  await expect(page.getByRole("heading",{name:"The bias cut"})).toBeVisible();
   await page.goto("/#gallery");
   await page.getByRole("link", { name: "Skip gallery" }).click();
   await expect(page.locator("#fittings:visible")).toBeInViewport();
@@ -25,7 +25,7 @@ test("reduced motion gallery exposes direct links", async ({ page }) => {
   await page.goto("/collections");
   await page.getByText("Enter spatial gallery").click();
   await page
-    .locator("#gallery")
+    .locator("#gallery:visible")
     .getByText("Matter in Motion", { exact: false })
     .last()
     .click();
@@ -40,7 +40,7 @@ test("tap the foreground accessory on a phone", async ({ browser }) => {
   try {
     await page.goto("/#gallery");
     await page
-      .locator("#gallery")
+      .locator("#gallery:visible")
       .getByRole("link", { name: "Orbit cuff" })
       .tap();
     await expect(page).toHaveURL(/product\/orbit-cuff/);
@@ -48,3 +48,4 @@ test("tap the foreground accessory on a phone", async ({ browser }) => {
     await page.close();
   }
 });
+
