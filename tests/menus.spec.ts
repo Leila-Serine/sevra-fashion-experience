@@ -74,7 +74,9 @@ test("converted totals use displayed unit prices", async ({ page: p }) => {
   await p.goto("/product/bias-gown");
   await p.getByRole("button", { name: "M", exact: true }).click();
   await p.getByText("Add to bag").click();
-  await p.getByLabel("Increase quantity").click();
+  await p
+    .getByRole("button", { name: "Increase quantity", exact: true })
+    .click();
   for (const [code, total] of [
     ["EUR", "246.66"],
     ["USD", "271.34"],
@@ -91,15 +93,19 @@ test("currency follows a saved gown from the collection to the lookbook", async 
   page: p,
 }) => {
   await p.goto("/collections/fluid-form");
-  const card = p.locator(".grid article").filter({ hasText: "Bias gown" });
+  const card = p
+    .locator(".grid article:visible")
+    .filter({ hasText: "Bias gown" });
   await expect(card).toContainText("18 500 DA");
   await p.getByRole("combobox", { name: "Display currency" }).click();
   await p.getByRole("option", { name: "EUR" }).click();
   await expect(card).toContainText("€123.33");
-  await p.getByLabel("Save Bias gown").click();
+  await p.getByRole("button", { name: "Save Bias gown", exact: true }).click();
   await p.goto("/wishlist");
   await expect(card).toContainText("€123.33");
-  await p.getByLabel("Quick view Bias gown").click();
+  await p
+    .getByRole("button", { name: "Quick view Bias gown", exact: true })
+    .click();
   await expect(p.getByRole("dialog")).toContainText("€123.33");
   await p.keyboard.press("Escape");
   await p.goto("/lookbook/fluid-form");

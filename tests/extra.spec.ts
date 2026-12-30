@@ -20,7 +20,7 @@ test("shop empty filter, sorting, currency and removal", async ({
   page: p,
 }) => {
   await p.goto("/shop");
-  await p.getByLabel("Search products").fill("missing");
+  await p.getByRole("textbox", { name: "Search products" }).fill("missing");
   await p.getByText(/Clear filters/).click();
   await p.getByRole("combobox", { name: "Colour" }).click();
   await p.getByRole("option", { name: "Copper", exact: true }).click();
@@ -31,17 +31,19 @@ test("shop empty filter, sorting, currency and removal", async ({
   await expect(p.locator("article").first()).toContainText("Ripple sash");
   await p.getByRole("combobox", { name: "Display currency" }).click();
   await p.getByRole("option", { name: "USD", exact: false }).click();
-  await p.getByLabel("Quick view Ripple sash").click();
+  await p
+    .getByRole("button", { name: "Quick view Ripple sash", exact: true })
+    .click();
   await p.getByText("Add to bag").click();
   await expect(p.locator("h3")).toContainText("25.67");
-  await p.getByLabel("Remove").click();
+  await p.getByRole("button", { name: "Remove", exact: true }).click();
   await expect(p.getByText(/No pieces/)).toBeVisible();
 });
 test("material changes and motion lifecycle", async ({ page: p }) => {
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await p.goto("/");
   await expect(p.locator(".hero canvas")).toBeAttached({ timeout: 12000 });
-  await p.getByLabel("Pause motion").click();
+  await p.getByRole("button", { name: "Pause motion", exact: true }).click();
   await expect(p.locator("canvas")).toHaveCount(0);
   await p.locator(".study:visible").scrollIntoViewIfNeeded();
   await p.getByRole("button", { name: "Bronze", exact: true }).click();

@@ -1,10 +1,12 @@
 import { test, expect } from "@playwright/test";
 test("DZD persists through product, bag and checkout", async ({ page }) => {
   await page.goto("/product/bias-gown");
-  await expect(page.locator(".details")).toContainText(/18 500 DA/);
+  await expect(page.locator(".details:visible")).toContainText(/18 500 DA/);
   await page.getByRole("button", { name: "M", exact: true }).click();
   await page.getByText("Add to bag").click();
-  await page.getByLabel("Increase quantity").click();
+  await page
+    .getByRole("button", { name: "Increase quantity", exact: true })
+    .click();
   await expect(page.locator("h3")).toContainText(/37 000 DA/);
   await page.reload();
   await page.getByText("Demo checkout").click();
@@ -36,11 +38,11 @@ test("responsive textures upload without WebGL errors", async ({ page }) => {
   }
   expect(warnings).toEqual([]);
 });
-test("Escape returns focus to the search control",async({page})=>{
- await page.goto("/shop")
- const trigger=page.getByRole("button",{name:"Search",exact:true})
- await trigger.click()
- await expect(page.getByRole("dialog")).toBeVisible()
- await page.keyboard.press("Escape")
- await expect(trigger).toBeFocused()
-})
+test("Escape returns focus to the search control", async ({ page }) => {
+  await page.goto("/shop");
+  const trigger = page.getByRole("button", { name: "Search", exact: true });
+  await trigger.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});
