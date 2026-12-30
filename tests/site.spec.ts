@@ -1,0 +1,74 @@
+import { test, expect } from "@playwright/test";
+import { routes } from "../features/data";
+test("static routes and missing page", async ({ request }) => {
+  for (const path of ["", ...routes, "robots.txt", "sitemap.xml"])
+    expect((await request.get("/" + path)).status(), path).toBe(200);
+  expect((await request.get("/missing")).status()).toBe(404);
+});
+test("shop to checkout", async ({ page: p }) => {
+  await p.goto("/shop");
+  await p.getByLabel("Category").selectOption("Dresses");
+  await p.getByLabel("Size", { exact: true }).selectOption("M");
+  await expect(p.locator("article")).toHaveCount(1);
+  await p.getByLabel("Save Bias gown").click();
+  await p.goto("/wishlist");
+  await p.getByLabel("Quick view Bias gown").click();
+  await p.getByRole("button", { name: "M", exact: true }).click();
+  await p.getByRole("button", { name: "Espresso" }).click();
+  await p.getByText("Add to bag").click();
+  await p.getByLabel("Increase quantity").click();
+  await expect(p.locator("h3").getByText("€2,560")).toBeVisible();
+  await p.reload();
+  await expect(p.getByText("Espresso / M")).toBeVisible();
+  await p.getByText("Demo checkout").click();
+  await p.getByText("Complete demo").click();
+  await expect(p.getByText("Demo complete")).toBeVisible();
+  await p.goto("/cart");
+  await expect(p.getByText("No pieces selected yet.")).toBeVisible();
+});
+test("navigation, season and search", async ({ page: p }) => {
+  await p.goto("/");
+  await expect(p.locator("canvas")).toHaveCount(0);
+  await p.getByText("Collections", { exact: true }).first().click();
+  await p.getByText("Autumn / Winter", { exact: true }).click();
+  await expect(p.locator(".archive a")).toHaveCount(2);
+  await p.getByLabel("Search", { exact: true }).click();
+  await p.getByPlaceholder("Search pieces and materials").fill("hoops");
+  await p.getByText("Arc hoops").click();
+  await p.getByLabel("Zoom image").click();
+  await expect(p.getByLabel("Zoom image")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+test("mobile look and keyboard", async ({ page: p }) => {
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto("/lookbook/fluid-form");
+  await p.getByLabel("View Bias gown").click();
+  await p.keyboard.press("Escape");
+  await p.keyboard.press("ArrowRight");
+  await p.getByLabel("View Contour jacket").waitFor();
+  await p.getByLabel("Magnify").click();
+  await expect(p.locator(".optic")).toBeVisible();
+  await p.keyboard.press("Escape");
+  await p.mouse.move(260, 250);
+  await p.mouse.down();
+  await p.mouse.move(70, 250);
+  await p.mouse.up();
+  await expect(p.getByLabel("View Plume blouse")).toBeVisible();
+  await p.getByLabel("Menu", { exact: true }).click();
+  await p.getByText("Shop", { exact: true }).last().click();
+  await expect(p.locator("article")).toHaveCount(8);
+});
+test("no webgl", async ({ page: p }) => {
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.addInitScript(() =>
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: () => null,
+    }),
+  );
+  await p.goto("/");
+  await expect(p.locator(".hero img")).toBeVisible();
+  await p.getByText("Discover collection").click();
+  await expect(p.getByText("Enter lookbook", { exact: false })).toBeVisible();
+});
