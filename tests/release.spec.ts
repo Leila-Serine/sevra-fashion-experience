@@ -1,15 +1,14 @@
 import { test, expect } from "@playwright/test";
 test("DZD persists through product, bag and checkout", async ({ page }) => {
   await page.goto("/product/bias-gown");
-  await page.getByLabel("Display currency").selectOption("DZD");
-  await expect(page.locator(".details")).toContainText(/DZD\s*192,000/);
+  await expect(page.locator(".details")).toContainText(/18 500 DA/);
   await page.getByRole("button", { name: "M", exact: true }).click();
   await page.getByText("Add to bag").click();
   await page.getByLabel("Increase quantity").click();
-  await expect(page.locator("h3")).toContainText(/DZD\s*384,000/);
+  await expect(page.locator("h3")).toContainText(/37 000 DA/);
   await page.reload();
   await page.getByText("Demo checkout").click();
-  await expect(page.locator("h3")).toContainText(/DZD\s*384,000/);
+  await expect(page.locator("h3")).toContainText(/37 000 DA/);
 });
 test("hover magnifies the image and pointer exit restores the crop", async ({
   page,

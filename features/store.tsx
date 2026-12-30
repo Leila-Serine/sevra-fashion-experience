@@ -4,8 +4,8 @@ import { products, Product } from "./data";
 type Line = { id: number; size: string; color: string; qty: number };
 type State = { lines: Line[]; saved: number[]; currency: string };
 export type Panel = "Menu" | "Search" | Product | null;
-const rates: Record<string, number> = { EUR: 1, USD: 1.1, GBP: 0.86, DZD: 150 };
-const initial: State = { lines: [], saved: [], currency: "EUR" };
+import { pricing, currencies } from "./pricing";
+const initial: State = { lines: [], saved: [], currency: "DZD" };
 export function useSession() {
   const [data, set] = useState(initial),
     [ready, loaded] = useState(false),
@@ -15,7 +15,7 @@ export function useSession() {
       const d: State = JSON.parse(localStorage.getItem("sevra-v1") || "null");
       if (
         d &&
-        Object.hasOwn(rates, d.currency) &&
+        currencies.some((c) => c.value === d.currency) &&
         Array.isArray(d.saved) &&
         d.saved.every((i) => products[i]?.id === i) &&
         Array.isArray(d.lines) &&
@@ -59,13 +59,16 @@ export function useSession() {
         : [...d.saved, id],
     }));
   }
-  const money = (n: number) =>
-    new Intl.NumberFormat("en-GB", {
-      style: "currency",
-      currency: data.currency,
-      maximumFractionDigits: 0,
-    }).format(n * rates[data.currency]);
-  return { ...data, set, panel, open, add, save, money, ready };
+  return {
+    ...data,
+    set,
+    panel,
+    open,
+    add,
+    save,
+    ...pricing(data.currency),
+    ready,
+  };
 }
 export const Context = createContext<ReturnType<typeof useSession> | null>(
   null,

@@ -22,13 +22,18 @@ test("shop empty filter, sorting, currency and removal", async ({
   await p.goto("/shop");
   await p.getByLabel("Search products").fill("missing");
   await p.getByText(/Clear filters/).click();
-  await p.getByLabel("Colour").selectOption("Copper");
-  await p.getByLabel("Sort").selectOption("Price low to high");
+  await p.getByRole("combobox", { name: "Colour" }).click();
+  await p.getByRole("option", { name: "Copper", exact: true }).click();
+  await p.getByRole("combobox", { name: "Sort" }).click();
+  await p
+    .getByRole("option", { name: "Price low to high", exact: true })
+    .click();
   await expect(p.locator("article").first()).toContainText("Ripple sash");
-  await p.getByLabel("Display currency").selectOption("USD");
+  await p.getByRole("combobox", { name: "Display currency" }).click();
+  await p.getByRole("option", { name: "USD", exact: false }).click();
   await p.getByLabel("Quick view Ripple sash").click();
   await p.getByText("Add to bag").click();
-  await expect(p.locator("h3")).toContainText("286");
+  await expect(p.locator("h3")).toContainText("25.67");
   await p.getByLabel("Remove").click();
   await expect(p.getByText(/No pieces/)).toBeVisible();
 });
@@ -45,4 +50,3 @@ test("material changes and motion lifecycle", async ({ page: p }) => {
   await p.emulateMedia({ reducedMotion: "reduce" });
   await expect(p.locator("canvas")).toHaveCount(0);
 });
-

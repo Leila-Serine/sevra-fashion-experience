@@ -1,4 +1,5 @@
 "use client";
+import { GlassSelect } from "./GlassSelect";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -216,19 +217,21 @@ export function Catalog({ wishlist = false }: { wishlist?: boolean }) {
             placeholder="Search pieces"
           />
           {["Category", "Size", "Colour", "Sort"].map((name, i) => (
-            <select
+            <GlassSelect
               key={name}
-              aria-label={name}
+              name={name}
               value={filters[i]}
-              onChange={(e) =>
-                set(filters.map((v, j) => (i === j ? e.target.value : v)))
+              options={[
+                { label: name, value: "" },
+                ...[...new Set(options[i])].map((value) => ({
+                  label: value,
+                  value,
+                })),
+              ]}
+              onChange={(value) =>
+                set(filters.map((v, j) => (i === j ? value : v)))
               }
-            >
-              <option value="">{name}</option>
-              {[...new Set(options[i])].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
+            />
           ))}
         </div>
       )}
@@ -261,7 +264,7 @@ function Empty() {
   );
 }
 export function Bag({ checkout = false }: { checkout?: boolean }) {
-  const { lines, set, money, ready } = useBag(),
+  const { lines, set, money, display, unit, ready } = useBag(),
     [done, finish] = useState(false);
   function change(index: number, qty: number) {
     set((d) => ({
@@ -326,15 +329,18 @@ export function Bag({ checkout = false }: { checkout?: boolean }) {
                     </div>
                   )}
                 </div>
-                <span>{money(p.price * qty)}</span>
+                <span>{money(p.price, qty)}</span>
               </div>
             );
           })}
           <h3 className="line">
             Total{" "}
             <span>
-              {money(
-                lines.reduce((n, l) => n + products[l.id].price * l.qty, 0),
+              {display(
+                lines.reduce(
+                  (n, l) => n + unit(products[l.id].price) * l.qty,
+                  0,
+                ),
               )}
             </span>
           </h3>

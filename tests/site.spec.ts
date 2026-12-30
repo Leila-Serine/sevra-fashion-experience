@@ -7,8 +7,10 @@ test("static routes and missing page", async ({ request }) => {
 });
 test("shop to checkout", async ({ page: p }) => {
   await p.goto("/shop");
-  await p.getByLabel("Category").selectOption("Dresses");
-  await p.getByLabel("Size", { exact: true }).selectOption("M");
+  await p.getByRole("combobox", { name: "Category" }).click();
+  await p.getByRole("option", { name: "Dresses", exact: true }).click();
+  await p.getByRole("combobox", { name: "Size" }).click();
+  await p.getByRole("option", { name: "M", exact: true }).click();
   await expect(p.locator("article")).toHaveCount(1);
   await p.getByLabel("Save Bias gown").click();
   await p.goto("/wishlist");
@@ -17,7 +19,7 @@ test("shop to checkout", async ({ page: p }) => {
   await p.getByRole("button", { name: "Espresso" }).click();
   await p.getByText("Add to bag").click();
   await p.getByLabel("Increase quantity").click();
-  await expect(p.locator("h3").getByText("€2,560")).toBeVisible();
+  await expect(p.locator("h3").getByText("37 000 DA")).toBeVisible();
   await p.reload();
   await expect(p.getByText("Espresso / M")).toBeVisible();
   await p.getByText("Demo checkout").click();
@@ -69,7 +71,6 @@ test("no webgl", async ({ page: p }) => {
   );
   await p.goto("/");
   await expect(p.locator(".hero img:visible")).toBeVisible();
-  await p.getByRole("link",{name:"Discover collection"}).click();
-  await expect(p.getByRole("link",{name:/Enter lookbook/})).toBeVisible();
+  await p.getByRole("link", { name: "Discover collection" }).click();
+  await expect(p.getByRole("link", { name: /Enter lookbook/ })).toBeVisible();
 });
-

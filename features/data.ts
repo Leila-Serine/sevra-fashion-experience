@@ -47,7 +47,7 @@ const pieces = [
     "Champagne",
     "Silk satin",
     "A single draped shoulder and a long, fluid skirt cut across the grain.",
-    1280,
+    18500,
   ],
   [
     "Contour jacket",
@@ -55,7 +55,7 @@ const pieces = [
     "Espresso",
     "Double wool",
     "Extended shoulders with a low single button and a curved back.",
-    1650,
+    15900,
   ],
   [
     "Plume blouse",
@@ -63,7 +63,7 @@ const pieces = [
     "Copper",
     "Silk organza",
     "Clouds of sheer silk gathered around a high neckline.",
-    890,
+    7900,
   ],
   [
     "Column trench",
@@ -71,7 +71,7 @@ const pieces = [
     "Wine",
     "Lamb leather",
     "A full-length wrap coat with a wide collar and a self belt.",
-    2480,
+    24000,
   ],
   [
     "Orbit cuff",
@@ -79,7 +79,7 @@ const pieces = [
     "Bronze",
     "Polished bronze",
     "An open cuff with two sweeping, hand-polished edges.",
-    320,
+    4500,
   ],
   [
     "Fold clutch",
@@ -87,7 +87,7 @@ const pieces = [
     "Espresso",
     "Calf leather",
     "A supple envelope folded around a concealed magnetic closure.",
-    740,
+    12500,
   ],
   [
     "Ripple sash",
@@ -95,7 +95,7 @@ const pieces = [
     "Copper",
     "Silk satin",
     "A long silk wrap with fine pleats and tapered ties.",
-    260,
+    3500,
   ],
   [
     "Arc hoops",
@@ -103,7 +103,7 @@ const pieces = [
     "Gold",
     "Gold vermeil",
     "Hollow, tapered hoops with a soft mirror finish.",
-    380,
+    2900,
   ],
 ] as const;
 export const products = pieces.map(

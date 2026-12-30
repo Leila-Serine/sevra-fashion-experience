@@ -1,4 +1,6 @@
 "use client";
+import { GlassSelect } from "./GlassSelect";
+import { currencies } from "./pricing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, Heart, ShoppingBag, Menu, X, ArrowUp } from "lucide-react";
@@ -155,16 +157,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div className="line">
           <Link href="/contact">Contact</Link>
           <Link href="/wishlist">Wishlist</Link>
-          <select
-            aria-label="Display currency"
+          <GlassSelect
+            dark
+            name="Display currency"
             value={currency}
-            onChange={(e) => set((d) => ({ ...d, currency: e.target.value }))}
-          >
-            <option>EUR</option>
-            <option>USD</option>
-            <option>GBP</option>
-            <option>DZD</option>
-          </select>
+            options={currencies}
+            onChange={(currency) => set((d) => ({ ...d, currency }))}
+          />
           <a href="#main" aria-label="Back to top">
             <ArrowUp />
           </a>

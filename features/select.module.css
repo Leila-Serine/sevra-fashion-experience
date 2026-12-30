@@ -1,0 +1,107 @@
+.trigger,
+.panel {
+  --tint: #fff5e2ed;
+  --rim: #b8916357;
+  --accent: #9f63341c;
+  --text: var(--ink);
+  color: var(--text);
+  border: 1px solid var(--rim);
+  background: var(--tint);
+  backdrop-filter: blur(22px) saturate(125%);
+  box-shadow:
+    inset 0 1px #fff9,
+    0 3px 10px #59330a08;
+}
+.dark {
+  --text: var(--paper);
+  --rim: #efcf9c5c;
+  --accent: #efc68927;
+  --tint: #342219ee;
+  box-shadow: inset 0 1px #ffe0b426;
+}
+.trigger,
+.panel [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 13px;
+}
+.trigger {
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 55%, transparent);
+  transition: border-color 0.2s;
+}
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  border-color: var(--glint);
+}
+.trigger svg {
+  transition: transform 0.22s var(--ease);
+}
+.trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.panel {
+  position: fixed;
+  z-index: 1000;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 15px;
+  padding: 5px;
+  box-shadow:
+    inset 0 1px #fff5,
+    0 14px 38px #301a1024;
+  transition:
+    opacity 0.2s,
+    transform 0.22s var(--ease),
+    visibility 0.22s;
+}
+.panel[inert] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(5px) scale(0.98);
+  pointer-events: none;
+}
+.panel [role="option"] {
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.18s;
+}
+.panel .active,
+.panel [role="option"]:hover {
+  background: var(--accent);
+}
+.panel strong {
+  display: inline-block;
+  width: 47px;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+.panel [aria-selected="true"] {
+  font-weight: 750;
+}
+@media (max-width: 680px) {
+  .trigger:not(.dark) {
+    flex: 1 0 44%;
+  }
+  .trigger.dark {
+    padding: 0 8px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .trigger,
+  .trigger svg,
+  .panel [role="option"] {
+    transition: none;
+  }
+}
+@starting-style {
+  .panel:not([inert]) {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+}
